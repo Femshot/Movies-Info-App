@@ -58,6 +58,7 @@ fun WueMovieMainScreens(
             modifier = Modifier
                 .fillMaxSize()
                 .consumeWindowInsets(innerPadding)
+                .padding(vertical = 8.dp)
         ) {
             when (selected) {
                 0 -> {

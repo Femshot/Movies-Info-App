@@ -6,7 +6,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresExtension
-import androidx.compose.runtime.Composable
 import com.example.wuemovieapp.ui.theme.WUEMovieAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,14 +18,5 @@ class MainActivity : ComponentActivity() {
                 WueMovieApp()
             }
         }
-    }
-}
-
-
-//@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    WUEMovieAppTheme {
-
     }
 }
