@@ -25,4 +25,8 @@ object MoviesApi {
     suspend fun getMovie(movieId: String): TitlesResponse.Title {
         return retrofitService.getMovie(movieId)
     }
+
+    suspend fun searchMovie(title: String): TitlesResponse {
+        return retrofitService.searchTitles(title)
+    }
 }

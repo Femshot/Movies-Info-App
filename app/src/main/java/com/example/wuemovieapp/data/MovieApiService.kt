@@ -15,4 +15,10 @@ interface MovieApiService{
 
     @GET("titles/{titleId}")
     suspend fun getMovie(@Path("titleId") titleId: String): TitlesResponse.Title
+
+    @GET("search/titles")
+    suspend fun searchTitles(
+        @Query("query") title: String,
+        @Query("limit") limit: Int = 10
+    ): TitlesResponse
 }
