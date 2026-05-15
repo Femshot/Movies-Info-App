@@ -21,6 +21,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.example.wuemovieapp.R
+import com.example.wuemovieapp.ui.theme.WueGrey
 
 
 @Composable
@@ -42,7 +43,7 @@ fun MovieInfoCard(
             )
         ,
         colors = CardDefaults.cardColors(
-            containerColor = Color(0xFF424242)
+            containerColor = WueGrey
         )
     ) {
         Row(

@@ -12,5 +12,8 @@ data class MoviesScreenUiState(
     val thrillerGenreTitles: List<MovieInfoCardModel>? = null,
     val animationGenreTitles: List<MovieInfoCardModel>? = null,
     val crimeGenreTitles: List<MovieInfoCardModel>? = null,
-    val horrorGenreTitles: List<MovieInfoCardModel>? = null
+    val horrorGenreTitles: List<MovieInfoCardModel>? = null,
+    val isSearch: Boolean = false,
+    val noResult: Boolean = false,
+    val searchResultsTitles: List<MovieInfoCardModel>? = null
 )

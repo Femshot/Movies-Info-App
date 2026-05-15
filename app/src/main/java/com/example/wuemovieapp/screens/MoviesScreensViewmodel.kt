@@ -4,6 +4,9 @@ import android.net.http.HttpException
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresExtension
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.wuemovieapp.data.MoviesApi
@@ -24,6 +27,8 @@ class MoviesScreensViewmodel: ViewModel() {
     private val _uiState = MutableStateFlow(MoviesScreenUiState())
     val uiState = _uiState.asStateFlow()
 
+    var searchTitle by mutableStateOf("")
+        private set
 
     init {
         getTitles()
@@ -140,6 +145,98 @@ class MoviesScreensViewmodel: ViewModel() {
                     }
                 }
             }
+        }
+    }
+
+    fun searchTitle() {
+        if (searchTitle.isBlank()) return
+
+        _uiState.update {
+            it.copy(
+                isSearch = true,
+                iSLoading = true
+            )
+        }
+
+        viewModelScope.launch {
+            try {
+                val response = moviesApi.searchMovie(searchTitle)
+                Log.d(TAG, "Response: ${response.titles.size}")
+                val searchResults = response.titles.map {
+                    it.id?.let{ titleId ->
+                        Log.d(TAG, "Movie TitleId: $titleId")
+                        moviesApi.getMovie(titleId)
+                    }?.let { richTitle ->
+                        Log.d(TAG, "Movie Title: ${richTitle}")
+                        MovieInfoCardModel(
+                            posterUrl = richTitle.primaryImage.url,
+                            title = richTitle.primaryTitle,
+                            duration = richTitle.runtimeSeconds,
+                            genres = richTitle.genres,
+                            movieId = richTitle.id
+                        )
+                    }!!
+                }
+                if (searchResults.isEmpty()) {
+                    _uiState.update {
+                        it.copy(
+                            noResult = true,
+                            iSLoading = false
+                        )
+                    }
+                } else {
+                    _uiState.update {
+                        it.copy(
+                            searchResultsTitles = searchResults,
+                            iSLoading = false
+                        )
+                    }
+                }
+
+            } catch (e: IOException) {
+                // Handle network error
+                Log.d(TAG, "IOException:  ${e.message}")
+                _uiState.update {
+                    it.copy(
+                        noResult = true,
+                        iSLoading = false
+                    )
+                }
+            } catch (e: HttpException) {
+                // Handle API error
+                Log.d(TAG, "HttpException:  ${e.message}")
+                _uiState.update {
+                    it.copy(
+                        noResult = true,
+                        iSLoading = false
+                    )
+                }
+            } catch (e: Exception) {
+                // Handle other exceptions
+                Log.d(TAG, "Exception:  ${e.message}")
+                _uiState.update {
+                    it.copy(
+                        noResult = true,
+                        iSLoading = false
+                    )
+                }
+            }
+        }
+    }
+
+    fun onSearchTitleChange(newTitle: String) {
+        searchTitle = newTitle
+    }
+
+    fun cancelSearch() {
+        searchTitle = ""
+        _uiState.update {
+            it.copy(
+                isSearch = false,
+                noResult = false,
+                iSLoading = false,
+                searchResultsTitles = null
+            )
         }
     }
 }
