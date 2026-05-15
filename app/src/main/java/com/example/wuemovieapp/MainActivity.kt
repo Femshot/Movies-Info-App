@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresExtension
+import com.example.wuemovieapp.navigation.WueAppNavigation
 import com.example.wuemovieapp.ui.theme.WUEMovieAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -15,7 +16,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             WUEMovieAppTheme {
-                WueMovieApp()
+                WueAppNavigation()
             }
         }
     }

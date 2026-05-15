@@ -1,25 +1,22 @@
-package com.example.wuemovieapp
+package com.example.wuemovieapp.navigation
 
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
+import android.os.Build
+import androidx.annotation.RequiresExtension
+import androidx.navigation.NavController
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavType
-import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.navigation.navigation
+import com.example.wuemovieapp.WueMovieMainScreens
 import com.example.wuemovieapp.screens.MovieDetailsScreen
 
 
-@Composable
-fun WueMovieApp(
-    modifier: Modifier = Modifier
-) {
-    val navController = rememberNavController()
-
-    NavHost(
-        navController = navController,
+@RequiresExtension(extension = Build.VERSION_CODES.S, version = 7)
+fun NavGraphBuilder.mainNavGraph(navController: NavController) {
+    navigation(
         startDestination = "Home",
-        modifier = modifier
+        route = "Main"
     ) {
         composable("Home") {
             WueMovieMainScreens(
