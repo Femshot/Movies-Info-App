@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.example.wuemovieapp.R
 import com.example.wuemovieapp.components.CarouselViews
@@ -44,7 +45,9 @@ fun AllMoviesScreen(
 
             Text(
                 text = "Coming Soon",
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontSize = 18.sp
+                ),
                 color = Color.White
             )
             LazyRow(
