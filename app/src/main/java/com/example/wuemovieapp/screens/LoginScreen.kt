@@ -153,6 +153,7 @@ fun LoginScreen(
                         OutlinedTextField(
                             value = textFieldValue,
                             onValueChange = onValueChange,
+                            singleLine = true,
                             label = {
                                 Text(textFieldLabel, color = Color.LightGray)
                             },
